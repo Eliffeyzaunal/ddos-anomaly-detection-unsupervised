@@ -84,7 +84,7 @@ outputs/figures/autoencoder_training_history.png
 outputs/figures/autoencoder_threshold_sweep.png
 ```
 
-## Bu V2 sürümünde eklenenler
+## Eklenenler
 
 - Train/test dosya dağılımı raporu
 - Etiket dağılımı raporu

@@ -1,0 +1,15 @@
+DDoS Anomali Tespiti Deney Yorumu
+=================================
+
+Bu deneyde Isolation Forest ve Autoencoder modelleri etiketsiz anomali tespiti yaklaşımıyla karşılaştırılmıştır.
+Eğitim aşamasında yalnızca normal/benign trafik kullanılmıştır; test aşamasında normal ve saldırı trafiği birlikte değerlendirilmiştir.
+
+En yüksek F1-score değerini Autoencoder modeli üretmiştir.
+F1-score: 0.9786
+Recall: 0.9753
+Precision: 0.9820
+ROC-AUC: 0.9909
+
+DDoS tespitinde recall metriği önemlidir; çünkü saldırı trafiğinin normal olarak kaçırılması güvenlik açısından risklidir.
+Precision değeri ise alarm üretilen örneklerin ne kadarının gerçekten saldırı olduğunu gösterir.
+Bu nedenle nihai yorum yapılırken accuracy tek başına yeterli değildir; recall, F1-score, ROC-AUC ve Precision-Recall eğrileri birlikte incelenmelidir.

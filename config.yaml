@@ -1,0 +1,36 @@
+# DDoS Trafiği Anomali Tespiti - Geliştirilmiş V2 Ayarları
+
+# Ekran görüntüsündeki .parquet dosyalarını bu klasöre koy:
+data_path: "data/raw"
+
+# Kod bu isimlere göre dosyaları ayırır:
+train_glob: "*-training.parquet"
+test_glob: "*-testing.parquet"
+
+# CIC-DDoS/CICIDS veri setlerinde genelde Label olur.
+label_column: "Label"
+normal_label_keywords: ["BENIGN", "benign", "NORMAL", "normal", "Normal"]
+
+# Eğitim mantığı:
+# 1) *-training.parquet dosyaları okunur.
+# 2) Label BENIGN olan satırlar alınır.
+# 3) Isolation Forest ve Autoencoder sadece normal trafikle eğitilir.
+# 4) *-testing.parquet dosyalarında benign + saldırı beraber test edilir.
+
+random_state: 42
+contamination: 0.10
+
+# Autoencoder ayarları
+autoencoder_epochs: 80
+autoencoder_batch_size: 256
+autoencoder_patience: 10
+autoencoder_dropout: 0.10
+autoencoder_threshold_percentile: 95.0
+threshold_sweep_percentiles: [90, 92, 94, 95, 96, 97, 98, 99]
+
+min_normal_train_rows: 10
+
+# Bilgisayar kasarsa bu limitleri aç:
+max_rows_per_file: null      # örn: 50000
+max_train_rows: null         # örn: 300000
+max_test_rows: null          # örn: 300000

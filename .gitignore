@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Büyük veri dosyaları
+data/raw/
+*.parquet
+*.csv
+
+# Ama rapordaki küçük CSV sonuçlarını istersen hariç tutma
+!outputs/reports/metrics_comparison.csv
+!outputs/reports/data_summary.csv
+!outputs/reports/label_distribution.csv
+!outputs/reports/per_attack_label_metrics.csv
+!outputs/reports/per_source_file_metrics.csv
+!outputs/reports/top_reconstruction_error_features.csv
+
+# Büyük tahmin dosyası
+outputs/reports/predictions.csv
+
+# Model çıktıları
+models/
+*.h5
+*.keras
+*.pkl
+*.joblib
+
+# Sistem dosyaları
+.DS_Store
+Thumbs.db
